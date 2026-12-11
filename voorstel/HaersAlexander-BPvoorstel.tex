@@ -7,7 +7,8 @@
 % Voor een voorstel in het Engels: voeg de documentclass-optie [english] toe.
 % Let op: kan enkel na toestemming van de bachelorproefcoördinator!
 \documentclass{hogent-article}
-
+\usepackage{microtype}
+\emergencystretch=1.5em
 % Invoegen bibliografiebestand
 \addbibresource{voorstel.bib}
 
@@ -61,8 +62,8 @@
   Wanneer een medewerker in dienst treedt, verandert van functie of het bedrijf verlaat, gebeuren de aanpassingen in de hybride Active Directory- en Entra ID-omgeving
   handmatig. Dit leidt tot tijdverlies door repetitieve taken, verhoogde foutgevoeligheid, beveiligingsrisico's en het ontbreken van duidelijke audit trail.
   Dit onderzoek beantwoordt daarom de vraag hoe United Petfood dit levenscyclusbeheer kan automatiseren en door de personeelsdienst kan laten aansturen binnen de bestaande
-  hybride infrastructuur. Het doel is om te komen tot een beveiligde en schaalbare proofopstelling die de werklast van de informatica-afdeling vermindert en de 
-  naleving van beveiligingsrichtlijnen waarborgt. Om deze vraag te beantwoorden, brengt een analyse van het huidige in- en uitstroomproces eerst de knelpunten en 
+  hybride infrastructuur. Het doel is om te komen tot een beveiligde en schaalbare proofopstelling die de werklast van de informatica-afdeling vermindert en de
+  naleving van beveiligingsrichtlijnen waarborgt. Om deze vraag te beantwoorden, brengt een analyse van het huidige in- en uitstroomproces eerst de knelpunten en
   de vereisten van zowel de personeelsdienst als het beveiligingsbeleid in kaart. Op basis van vakliteratuur en een vergelijkende studie wordt vervolgens een geschikte
   automatiseringstool geselecteerd en geconfigureerd in een gesimuleerde testomgeving met Azure, Active Directory en Entra ID. Hierbij worden groepsgebaseerde rechten,
   automatische licentietoewijzing en een noodprocedure voor onmiddellijke uitschakeling geimplementeerd. Ten slotte valideren gerichte veiligheidstesten en een gebruikersevaluatie

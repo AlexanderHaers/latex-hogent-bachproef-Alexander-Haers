@@ -15,7 +15,55 @@
 \section{Inleiding}%
 \label{sec:inleiding}
 
+In een steeds verder gedigitaliseerde bedrijfsomgeving vormt een waterdicht identiteits- en toegangsbeheer 
+(Identity and Access Management, hierna IAM) de hoeksteen van informatiebeveiliging en operationele continuïteit \autocite{vitla2023pioneering}.
+Naarmate organisaties hun infrastructuur uitbreiden naar hybride omgevingen waarin lokale netwerken gecombineerd 
+worden met clouddiensten, neemt de complexiteit van het beheren van gebruikersidentiteiten en toegangsrechten aanzienlijk toe \autocite{vitla2023pioneering}.
+Volgens \textcite{vitla2023pioneering} is een gestructureerd beheer van de volledige gebruikerslevenscyclus (User Lifecycle Management) 
+essentieel om te garanderen dat medewerkers uitsluitend toegang krijgen tot de systemen die zij voor hun functie nodig hebben, 
+en dat deze rechten bij uitdiensttreding onmiddellijk worden ingetrokken. Wanneer dergelijke processen echter manueel en statisch 
+worden beheerd, ontstaan er al snel foutconfiguraties, een geleidelijke opstapeling van overtollige rechten (privilege accumulation) en een gebrekkige 
+naleving van het least-privilege-principe \autocite{almarri2026analyzing}. Daarnaast bemoeilijkt een handmatige aanpak het bijhouden 
+van sluitende audit trails, wat de aantoonbare naleving van privacy- en beveiligingsrichtlijnen in gevaar brengt 
+\autocite{vitla2023pioneering, almarri2026analyzing}.
 
+Ook bij United Petfood vormt het manuele beheer van de gebruikerslevenscyclus een concreet operationeel en 
+beveiligingsgericht knelpunt. Momenteel verloopt de communicatie en uitvoering rond de indiensttreding, functiewijziging
+en uitdiensttreding van medewerkers handmatig en gefragmenteerd tussen de personeelsdienst (HR) en de informatica-afdeling 
+(IT). Telkens wanneer een personeelswijziging plaatsvindt, moeten IT-medewerkers manueel aanpassingen doorvoeren in de hybride 
+Active Directory- en Microsoft Entra ID-omgeving. Deze werkwijze leidt op de werkvloer tot vier specifieke problemen: 
+aanzienlijk tijdsverlies voor de IT-afdeling door repetitieve administratieve handelingen, een verhoogde kans 
+op menselijke fouten bij het toekennen van groepsrechten en licenties, verhoogde beveiligingsrisico’s door 
+laattijdige deactivering van accounts bij vertrek, en het ontbreken van een gecentraliseerde audit trail.
+
+Om deze knelpunten structureel op te lossen, staat in dit toegepast onderzoek de volgende hoofdonderzoeksvraag centraal: 
+Hoe kan United Petfood het User Lifecycle Management geautomatiseerd en HR-gestuurd inrichten binnen de bestaande 
+hybride Active Directory-, Entra ID- en Azure-omgeving, zodat de administratieve doorlooptijd verlaagt en aan de interne 
+beveiligings- en compliancy-eisen wordt voldaan?
+
+Om een onderbouwd antwoord op deze hoofdvraag te formuleren, wordt het onderzoek opgesplitst in deelvragen die enerzijds 
+het probleemdomein en anderzijds het oplossingsdomein verkennen.
+Binnen het probleemdomein worden de volgende vragen beantwoord:
+1.	Wat is het huidige proces (AS-IS) voor onboarding, doorstroom en offboarding bij United Petfood, en waar bevinden zich de voornaamste knelpunten?
+2.	Welke functionele vereisten stelt de HR-afdeling van United Petfood om gebruikerslevenscycli zelfstandig te beheren zonder diepgaande technische voorkennis?
+3.	Aan welke specifieke security- en compliancy-eisen (zoals Role-Based Access Control en audit trails) moet het vernieuwde proces voldoen volgens het bedrijfsbeleid?
+Aansluitend hierop richten de volgende deelvragen zich op het oplossingsdomein: 4. Hoe moet een Proof of Concept (PoC) architecturaal worden opgebouwd 
+binnen de bestaande Azure- en hybride Active Directory-infrastructuur van United Petfood, rekening houdend met de aanwezige Site-to-Site VPN-verbindingen? 
+5. Op welke wijze kan de geselecteerde automatiseringstool (zoals Adaxes) geconfigureerd worden zodat toegangsrechten en Microsoft 365-licenties volledig 
+geautomatiseerd worden toegewezen op basis van groepslidmaatschappen? 6. Hoe kan een geautomatiseerd noodscenario (emergency offboarding) ontworpen en 
+geïntegreerd worden binnen deze nieuwe architectuur om accounts onmiddellijk te blokkeren? 7. Welke validatietesten en documentatie zijn vereist om de 
+PoC succesvol over te dragen aan de IT-afdeling?
+
+De doelstelling van dit onderzoek is het ontwerpen en valideren van een veilige, schaalbare en gebruiksvriendelijke proefopstelling waarmee de HR-afdeling 
+van United Petfood zelfstandig het gebruikersbeheer kan aansturen. Om de haalbaarheid binnen het tijdsbestek van het project te waarborgen, beperkt de scope 
+zich tot het uitwerken en testen van een PoC in een geïsoleerde testomgeving die de productie-infrastructuur van United Petfood weerspiegelt; de grootschalige 
+uitrol naar de volledige productieomgeving valt buiten het bestek van deze studie.
+
+In de volgende sectie, de literatuurstudie, wordt op basis van relevante vakliteratuur eerst dieper ingegaan op de risico’s van manueel gebruikersbeheer 
+en geldende beveiligings- en compliancy-richtlijnen voor het probleemdomein (deelvraag 3), gevolgd door een verkenning van bestaande 
+automatiseringsoplossingen en architecturale best practices voor het oplossingsdomein (deelvragen 4 en 5). Vervolgens beschrijft de methodologie 
+hoe via een interne \textit{requirementsanalyse} (deelvragen 1 en 2) en een gefaseerde technische uitwerking de PoC wordt opgebouwd, beveiligd en 
+gevalideerd (deelvragen 4 tot en met 7). Ten slotte schetst dit voorstel de verwachte resultaten en de verwachte conclusie voor de verdere uitrol binnen United Petfood.
 
 %---------- Stand van zaken ---------------------------------------------------
 
